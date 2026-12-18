@@ -25,7 +25,7 @@ from src import indicators as ind
 from src import signals
 
 TRADING_DAYS = 252
-WARMUP_START = "2011-06-01"  # extra history so the 50-day MA and 3-month return exist on day 1
+WARMUP_START = "2010-12-01"  # extra history so the 12-month return exists on day 1
 
 
 def positions(votes):
@@ -114,6 +114,15 @@ def calls(votes):
     return count.map({3: 1, 2: 0}).fillna(-1).astype(int)
 
 
+def momentum_calls(smh, lookback=252):
+    """Pre-registered second rule (docs/preregistration.md): 12-month time-series momentum.
+
+    +1 (risk-on) if SMH is up over the last 252 trading days, else -1 (risk-off).
+    """
+    past = smh / smh.shift(lookback) - 1
+    return np.where(past > 0, 1, -1)[past.notna().values], past.dropna().index
+
+
 def score_calls(call, forward):
     """Score directional calls against what SMH actually did next.
 
@@ -148,7 +157,7 @@ def score_calls(call, forward):
     }
 
 
-def direction_test(closes=None):
+def direction_test(closes=None, rule="Price votes"):
     """Accuracy of the risk-on / neutral / risk-off calls, in and out of sample.
 
     Calls are made at day t's close and scored on SMH's return from t to t+h.
@@ -157,7 +166,11 @@ def direction_test(closes=None):
     """
     if closes is None:
         closes = fetch.fetch_backtest_prices(WARMUP_START)
-    call = calls(compute_votes(closes))
+    if rule == "12-month momentum":
+        values, index = momentum_calls(closes["SMH"].dropna())
+        call = pd.Series(values, index=index)
+    else:
+        call = calls(compute_votes(closes))
     call = call[call.index >= pd.Timestamp(config.BACKTEST_START)]
     smh = closes["SMH"]
     split = pd.Timestamp(config.IN_SAMPLE_END)
@@ -168,7 +181,7 @@ def direction_test(closes=None):
         for period, mask in [("In-sample (2012-2019)", sampled.index <= split),
                              ("Out-of-sample (2020-today)", sampled.index > split),
                              ("Full (2012-today)", sampled.index == sampled.index)]:
-            row = {"Horizon": name, "Period": period}
+            row = {"Rule": rule, "Horizon": name, "Period": period}
             row.update(score_calls(sampled[mask], forward))
             rows.append(row)
     return pd.DataFrame(rows).round(2)
@@ -183,7 +196,8 @@ def save(results, direction=None):
 if __name__ == "__main__":
     prices = fetch.fetch_backtest_prices(WARMUP_START)
     table, _, _ = run(prices)
-    direction = direction_test(prices)
+    direction = pd.concat([direction_test(prices),
+                           direction_test(prices, "12-month momentum")])
     save(table, direction)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 30)

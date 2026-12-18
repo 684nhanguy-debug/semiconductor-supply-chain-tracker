@@ -182,6 +182,27 @@ rather than keep falling. The signal has no skill at calling direction. Its valu
 in risk control: the scaled version cut the worst drawdown from -45% to -28%. The rule
 was not tuned to improve these numbers.
 
+### Second rule, tested once: 12-month momentum
+
+To check whether *any* simple rule beats the baseline, one more rule was taken from
+published research and written down before it was run, in
+[`docs/preregistration.md`](docs/preregistration.md) (committed before the test; see
+the git history). Rule: **risk-on if SMH is up over the last 252 trading days, else
+risk-off.** Success criterion fixed in advance: out-of-sample (2020-today) next-month
+accuracy must beat always-up with z > 2.
+
+| Horizon | Period | Calls | Accuracy % | Always-up % | Edge (pts) | z |
+|---|---|---|---|---|---|---|
+| **Next month** | **Out-of-sample 2020+** | **83** | **61.45** | **63.86** | **-2.41** | **-0.46** |
+| Next month | In-sample 2012-19 | 96 | 56.25 | 62.50 | -6.25 | -1.26 |
+| Next week | Out-of-sample 2020+ | 349 | 54.15 | 56.45 | -2.29 | -0.86 |
+| Next day | Out-of-sample 2020+ | 1,749 | 53.06 | 53.57 | -0.51 | -0.43 |
+
+**Result: it fails.** It was closer to the baseline than the price votes, because it
+was risk-on about 85% of the time, which makes it close to "always up". But it never
+beat the baseline. Neither rule shows skill at calling SMH's direction, which matches
+the finding that a liquid, heavily traded sector is hard to time with public price data.
+
 ### What the chain dynamics show (3 years of weekly data)
 
 - **No link reliably leads another by a week.** Every lag-1 correlation between groups

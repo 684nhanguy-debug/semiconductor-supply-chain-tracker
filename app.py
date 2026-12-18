@@ -454,7 +454,8 @@ def run_backtest():
 
 @st.cache_data(ttl=config.MARKET_TTL, show_spinner="Scoring direction calls...")
 def run_direction():
-    return backtest.direction_test()
+    return pd.concat([backtest.direction_test(),
+                      backtest.direction_test(rule="12-month momentum")])
 
 
 def page_backtest():
@@ -493,6 +494,15 @@ def page_backtest():
     st.dataframe(direction, hide_index=True, width="stretch")
     st.caption("z-score below -2 or above +2 = the edge is unlikely to be luck. "
                "The rule was not tuned to improve these numbers.")
+    st.markdown(
+        "**Second rule, 12-month momentum** (risk-on if SMH is up over the last 252 "
+        "trading days, else risk-off). It was taken from published research and "
+        "written down in `docs/preregistration.md` before it was run, with one test "
+        "fixed in advance: out-of-sample next-month accuracy must beat always-up "
+        "with z > 2. **Result: 61.45% accuracy vs a 63.86% always-up baseline "
+        "(edge -2.4 pts, z = -0.46), so it fails.** Neither rule shows skill at "
+        "calling SMH's direction."
+    )
     try:
         backtest.save(results, direction)
     except OSError:
