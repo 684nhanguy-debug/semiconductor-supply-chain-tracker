@@ -39,6 +39,8 @@ one link spreads to the others. Every page comes back to that idea:
 - the Overview strip colors each link by its 1-month move, so you can see which part of
   the chain is leading or lagging;
 - the Drivers page measures how closely each link follows big tech's spending;
+- the Chain dynamics page tests whether one link moves before the others, and simulates
+  how a one-day shock to one company ripples down the chain;
 - the earnings ripple heatmap shows how the rest of the chain reacts when one link reports;
 - the Taiwan exposure table shows which links fall hardest when TSMC falls.
 
@@ -62,7 +64,9 @@ python -m src.backtest
 
 ## The pages, in plain English
 
-1. **Overview.** A banner says whether the sector looks Hot, Neutral or Cooling, with
+1. **Overview.** A short "This week in the chain" summary written from the data with
+   fixed rules (leader and laggard, biggest mover, chips vs the S&P 500, the signal,
+   VIX and headline volume). Below it, a banner says whether the sector looks Hot, Neutral or Cooling, with
    each vote shown. Below it are a strip of the chain colored by 1-month performance,
    each group's 1M / 6M / YTD / 1Y move against SPY and SMH, a three-line macro
    backdrop (VIX, yield curve, dollar), and whether Taiwan/China headline volume this
@@ -79,18 +83,24 @@ python -m src.backtest
    the US Dollar Index and the AI power suppliers, each with a sentence on why it
    matters. A rolling 90-day correlation chart shows how closely each link moves with
    the big buyers.
-5. **News, Policy & Earnings.** A feed of recent Yahoo Finance headlines, filterable
+5. **Chain dynamics.** *Lead-lag:* a heatmap of how a group's return in one week lines
+   up with every other group's return the following week, plus a lag-by-lag chart
+   (0-4 weeks) for any pair, with a noise band. *Shock simulator:* pick a ticker and a
+   one-day move with a slider, and see the move each group would make based on its
+   past-year sensitivity (beta) to that ticker, with R-squared to show how reliable it is.
+6. **News, Policy & Earnings.** A feed of recent Yahoo Finance headlines, filterable
    by group and scored positive / neutral / negative with VADER, with a 7-day average
    per group. Key policy and geopolitical events from `data/policy_events.csv` are
    drawn on a chart of the groups, and a table shows how each group moved 1, 5 and 20
    trading days after each event. The earnings ripple heatmaps show how every chain
    group moved 1 and 5 days after NVDA, TSM, ASML and MSFT reports over the last 3 years.
-6. **Geopolitics.** GDELT headlines for "Taiwan semiconductor", "China export
+7. **Geopolitics.** GDELT headlines for "Taiwan semiconductor", "China export
    controls chips", "chip tariffs", "TSMC" and "rare earths", plus any Yahoo headline
    mentioning Taiwan, China, tariffs, sanctions or export controls. A daily
    headline-count chart sits above TSM, EWT and the USD/TWD rate. The Taiwan exposure
    table shows each group's and ticker's average move on TSM's 5 worst days of the past year.
-7. **Backtest.** The sector signal tested on SMH since 2012, against buy-and-hold.
+8. **Backtest.** The sector signal tested on SMH since 2012 against buy-and-hold, plus
+   a score of how often its risk-on / risk-off calls got SMH's direction right.
 
 ## The signal rule
 
@@ -145,6 +155,41 @@ cash about 30% of the time misses too many of the sharp rebounds in a sector tha
 about 27% a year. The numbers are reported as they came out, and past results don't
 guarantee future performance.
 
+### Direction calls (saved in `data/direction_results.csv`)
+
+The same price votes are read as a three-way call: **risk-on** (3 votes, calls SMH up),
+**neutral** (2 votes, no call) and **risk-off** (0-1 votes, calls SMH down). Each call
+is made at day *t*'s close and scored on SMH's return over the next day, week (5
+trading days) or month (21 trading days). Weekly and monthly calls are taken every 5
+or 21 days so the periods don't overlap. Accuracy is compared with an **always-up
+baseline** on the same dates, because SMH rose more often than it fell. A model that
+only matches that baseline has no skill. The z-score tests whether the gap could be luck.
+
+| Horizon | Period | Calls | Accuracy % | Always-up % | Edge (pts) | z | Risk-on hit % | Risk-off hit % |
+|---|---|---|---|---|---|---|---|---|
+| Next day | In-sample 2012-19 | 1,546 | 51.36 | 54.66 | -3.30 | -2.61 | 54.68 | 45.39 |
+| Next day | Out-of-sample 2020+ | 1,396 | 49.93 | 54.01 | -4.08 | -3.06 | 53.24 | 44.79 |
+| Next week | In-sample 2012-19 | 310 | 55.16 | 60.65 | -5.48 | -1.98 | 62.44 | 42.48 |
+| Next week | Out-of-sample 2020+ | 284 | 51.06 | 56.69 | -5.63 | -1.92 | 56.47 | 42.98 |
+| Next month | In-sample 2012-19 | 68 | 48.53 | 55.88 | -7.35 | -1.22 | 53.66 | 40.74 |
+| Next month | Out-of-sample 2020+ | 71 | 53.52 | 63.38 | -9.86 | -1.72 | 63.64 | 37.04 |
+
+**What it says:** the calls were right about 50-55% of the time, which is *below* the
+always-up baseline at every horizon. Risk-off calls were right less than half the
+time, and SMH actually rose slightly more on average after a risk-off call than after
+a risk-on call. In other words, chip stocks tended to bounce back after a sell-off
+rather than keep falling. The signal has no skill at calling direction. Its value is
+in risk control: the scaled version cut the worst drawdown from -45% to -28%. The rule
+was not tuned to improve these numbers.
+
+### What the chain dynamics show (3 years of weekly data)
+
+- **No link reliably leads another by a week.** Every lag-1 correlation between groups
+  fell inside the +/-0.16 noise band, so news reaches the whole chain within the same week.
+- **Same-day sensitivity to TSM** (past year): Memory beta 1.33, Equipment makers 1.09,
+  Manufacturers 1.00, Chip designers 0.81, AI power 0.51, Big buyers 0.24. A 10% TSM
+  drop implies about -13% for memory but only about -2% for the hyperscalers.
+
 ## Design decisions
 
 - **Equal-weighted groups.** Each group is the plain average of its tickers' returns,
@@ -162,6 +207,13 @@ guarantee future performance.
 - **Event reactions** are measured from the last close before the event date.
 - **Taiwan exposure** is the average move on TSM's 5 worst days of the past year. It
   is a simple, transparent measure of how much each link falls together with TSMC.
+- **Lead-lag on weekly returns.** Daily cross-day correlations are mostly noise; weekly
+  returns over 3 years give 151 points, and a +/-2/sqrt(n) band flags what is too small to trust.
+- **Betas, not predictions.** The shock simulator multiplies a past-year beta by the
+  slider. It shows sensitivity, and R-squared is shown next to it so a low-fit beta
+  isn't over-read.
+- **Accuracy against a baseline.** A direction model is scored against "always up",
+  because in a rising sector 55% accuracy can mean no skill at all.
 - **Caching.** Prices are cached for 5 minutes, and Yahoo and GDELT news for 30 minutes.
 - **Failing gracefully.** A missing ticker, earnings date or headline, or a GDELT
   refusal, shows a warning instead of crashing the app. GDELT allows one request
@@ -178,6 +230,8 @@ src/data_fetcher.py        all yfinance price/earnings calls and caching
 src/indicators.py          moving averages, RSI(14), % changes, rolling correlation
 src/charts.py              Plotly charts
 src/signals.py             sector signal and macro backdrop
+src/chain.py               lead-lag correlations and the shock simulator
+src/summary.py             rules-based weekly summary
 src/news.py                yfinance headlines and VADER sentiment
 src/geopolitics.py         GDELT news, geopolitical tagging, Taiwan exposure
 src/earnings.py            earnings ripple analysis
@@ -186,6 +240,7 @@ src/backtest.py            backtest engine and metrics
 data/policy_events.csv     hand-editable list of key events
 data/watchlist.json        your watchlist
 data/backtest_results.csv  saved backtest results
+data/direction_results.csv saved direction-call accuracy
 ```
 
 ## About `data/policy_events.csv`

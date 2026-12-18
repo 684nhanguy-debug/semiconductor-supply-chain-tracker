@@ -1,0 +1,10 @@
+Horizon,Period,Calls,Accuracy %,Always-up baseline %,Edge (pts),z-score,Risk-on calls,Risk-on hit %,Risk-off calls,Risk-off hit %,Avg SMH after risk-on %,Avg SMH after risk-off %
+Next day,In-sample (2012-2019),1546,51.36,54.66,-3.3,-2.61,993,54.68,553,45.39,0.06,0.16
+Next day,Out-of-sample (2020-today),1396,49.93,54.01,-4.08,-3.06,849,53.24,547,44.79,0.15,0.15
+Next day,Full (2012-today),2942,50.68,54.35,-3.67,-4.0,1842,54.02,1100,45.09,0.1,0.16
+Next week,In-sample (2012-2019),310,55.16,60.65,-5.48,-1.98,197,62.44,113,42.48,0.48,0.61
+Next week,Out-of-sample (2020-today),284,51.06,56.69,-5.63,-1.92,170,56.47,114,42.98,0.6,0.65
+Next week,Full (2012-today),594,53.2,58.75,-5.56,-2.75,367,59.67,227,42.73,0.53,0.63
+Next month,In-sample (2012-2019),68,48.53,55.88,-7.35,-1.22,41,53.66,27,40.74,0.64,1.59
+Next month,Out-of-sample (2020-today),71,53.52,63.38,-9.86,-1.72,44,63.64,27,37.04,3.16,2.68
+Next month,Full (2012-today),139,51.08,59.71,-8.63,-2.08,85,58.82,54,38.89,1.95,2.13

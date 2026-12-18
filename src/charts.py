@@ -118,15 +118,41 @@ def multi_line(frame, title, y_title, events=None, hline=None, height=380):
     return fig
 
 
-def heatmap(table, title):
+def heatmap(table, title, unit="%", height=330):
     """Red-to-green heatmap centered on 0, with the value printed in each cell."""
-    limit = np.nanmax(np.abs(table.values)) if table.size else 1
+    values = table.values.astype(float)
+    limit = np.nanmax(np.abs(values)) if table.size else 1
     fig = go.Figure(go.Heatmap(
-        z=table.values, x=list(table.columns), y=list(table.index),
+        z=values, x=list(table.columns), y=list(table.index),
         colorscale="RdYlGn", zmid=0, zmin=-limit, zmax=limit,
-        text=np.round(table.values, 2), texttemplate="%{text:+.2f}%",
-        colorbar=dict(title="%")))
-    fig.update_layout(title=title, height=330, margin=dict(t=50, b=20))
+        text=np.round(values, 2), texttemplate="%{text:+.2f}" + unit,
+        colorbar=dict(title=unit or "corr")))
+    fig.update_layout(title=title, height=height, margin=dict(t=50, b=20))
+    return fig
+
+
+def lag_bars(profile, band, title):
+    """Correlation at each lag, with the +/- noise band drawn as dashed lines."""
+    colors = [GREY if abs(v) < band else (GREEN if v > 0 else RED) for v in profile]
+    fig = go.Figure(go.Bar(x=[f"{k} wk" for k in profile.index], y=profile,
+                           marker_color=colors))
+    for level in (band, -band):
+        fig.add_hline(y=level, line_dash="dash", line_color=GREY)
+    fig.update_layout(title=title, height=300, yaxis_title="correlation",
+                      margin=dict(t=40, b=20))
+    return fig
+
+
+def shock_bars(table, source, shock):
+    """Implied move of each group for a shock in the source ticker."""
+    colors = [GREEN if v >= 0 else RED for v in table["implied move (%)"]]
+    fig = go.Figure(go.Bar(x=table["group"], y=table["implied move (%)"],
+                           marker_color=colors,
+                           text=[f"{v:+.1f}%" for v in table["implied move (%)"]],
+                           textposition="outside"))
+    fig.update_layout(title=f"If {source} moves {shock:+.0f}% in a day, the past year "
+                            "implies...", height=380, yaxis_title="% move",
+                      margin=dict(t=50, b=20))
     return fig
 
 

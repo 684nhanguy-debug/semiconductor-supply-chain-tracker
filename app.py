@@ -8,7 +8,7 @@ import streamlit as st
 
 from src import backtest, charts, config
 from src import data_fetcher as fetch
-from src import earnings, geopolitics, news, signals
+from src import chain, earnings, geopolitics, news, signals, summary
 from src import indicators as ind
 from src import watchlist
 
@@ -70,6 +70,14 @@ def page_overview(closes, headlines):
     signal = signals.sector_signal(closes, sentiment)
     banner = {"Hot": st.success, "Neutral": st.info, "Cooling": st.error}[signal["label"]]
     banner(f"### Semiconductor sector: **{signal['label']}** ({signal['count']}/4 votes)")
+    volume = geopolitics.get_gdelt_volume()
+    geo = geopolitics.volume_vs_average(volume)
+
+    st.markdown("#### This week in the chain")
+    for sentence in summary.weekly_summary(closes, signal, geo):
+        st.markdown(f"- {sentence}")
+    st.caption("Written automatically from the numbers on these pages, using fixed rules.")
+
     cols = st.columns(4)
     for col, (name, passed) in zip(cols, signal["votes"].items()):
         col.markdown(f"{'✅' if passed else '❌'} {name}")
@@ -105,16 +113,14 @@ def page_overview(closes, headlines):
 
     # Geopolitical news volume
     st.subheader("Geopolitical news volume (Taiwan / China / chips)")
-    volume = geopolitics.get_gdelt_volume()
-    summary = geopolitics.volume_vs_average(volume)
-    if summary is None:
+    if geo is None:
         st.warning("GDELT did not answer (it rate-limits to one request every 5 seconds). "
                    "Reload in a minute.")
     else:
-        above = summary["this_week"] > summary["average"]
+        above = geo["this_week"] > geo["average"]
         st.metric("Articles per day, last 7 days",
-                  f"{summary['this_week']:,.0f}",
-                  f"{(summary['ratio'] - 1) * 100:+.0f}% vs 3-month average",
+                  f"{geo['this_week']:,.0f}",
+                  f"{(geo['ratio'] - 1) * 100:+.0f}% vs 3-month average",
                   delta_color="inverse")
         st.caption(f"Headline volume this week is **{'above' if above else 'below'}** its "
                    "3-month average. More coverage is context, not a forecast of conflict.")
@@ -267,6 +273,55 @@ def page_drivers(closes):
                "means that link is trading more on big tech's AI spending.")
 
 
+def page_chain_dynamics(closes):
+    st.header("Chain dynamics: does one link move first?")
+    st.caption("Historical relationships only, not forecasts.")
+
+    # Lead-lag
+    st.subheader("Lead-lag: does last week's move in one link show up in another?")
+    weekly = chain.weekly_returns(closes.iloc[-3 * 252:], config.CHAIN_GROUPS)
+    band = chain.significance_band(len(weekly))
+    st.plotly_chart(charts.heatmap(chain.lead_lag_table(weekly, lag=1),
+                                   "Correlation of the row's return in week t with the "
+                                   "column's return in week t+1", unit="", height=400),
+                    width="stretch")
+    st.caption(f"Based on {len(weekly)} weeks over the last 3 years. Values inside "
+               f"+/-{band:.2f} are too small to tell apart from noise. Near-zero values "
+               "mean the market prices news into the whole chain within the same week.")
+
+    col1, col2 = st.columns(2)
+    groups = list(config.CHAIN_GROUPS)
+    leader = col1.selectbox("Leader", groups, index=groups.index(config.BUYERS_GROUP))
+    follower = col2.selectbox("Follower", groups, index=0)
+    profile = chain.lag_profile(weekly, leader, follower)
+    st.plotly_chart(charts.lag_bars(profile, band, f"{leader} (week t) vs "
+                                                   f"{follower} (week t + lag)"),
+                    width="stretch")
+    st.caption("Lag 0 = same week. A colored bar beyond the dashed lines is a "
+               "relationship bigger than noise; grey bars are not.")
+
+    # Shock simulator
+    st.subheader("Shock simulator: if one link drops, how far does it ripple?")
+    tickers = [t for g in config.CHAIN_GROUPS.values() for t in g if t in closes.columns]
+    col1, col2 = st.columns(2)
+    source = col1.selectbox("Shocked ticker", tickers, index=tickers.index("TSM")
+                            if "TSM" in tickers else 0)
+    shock = col2.slider("Size of the one-day move (%)", -20, 20, -10)
+    betas = chain.shock_betas(closes, source)
+    if betas.empty:
+        st.warning("Not enough history to estimate sensitivities.")
+        return
+    result = chain.simulate_shock(betas, shock)
+    st.plotly_chart(charts.shock_bars(result, source, shock), width="stretch")
+    st.dataframe(result.set_index("group").style.format(
+        {"beta": "{:.2f}", "r_squared": "{:.2f}", "implied move (%)": "{:+.1f}%"}),
+        width="stretch")
+    st.caption("Beta = how much each group moved per 1% move in the shocked ticker, from "
+               "the past year of daily returns (the ticker itself is left out of its group). "
+               "R-squared (0 to 1) says how reliable that is: low values mean the group "
+               "often goes its own way. Real shocks can be bigger than any day in the sample.")
+
+
 def page_news(closes, headlines, events):
     st.header("News, Policy & Earnings")
     st.caption(DISCLAIMER)
@@ -397,6 +452,11 @@ def run_backtest():
     return backtest.run()
 
 
+@st.cache_data(ttl=config.MARKET_TTL, show_spinner="Scoring direction calls...")
+def run_direction():
+    return backtest.direction_test()
+
+
 def page_backtest():
     st.header("Backtest: would the sector signal have helped?")
     st.markdown(
@@ -415,15 +475,28 @@ def page_backtest():
     except Exception as error:  # e.g. Yahoo down
         st.error(f"Backtest could not run: {error}")
         return
-    try:
-        backtest.save(results)
-    except OSError:
-        pass
-
     for period in results["Period"].unique():
         st.markdown(f"**{period}**")
         part = results[results["Period"] == period].drop(columns=["Period", "Start", "End"])
         st.dataframe(part.set_index("Strategy"), width="stretch")
+
+    st.subheader("Direction calls: how often was the signal right?")
+    st.markdown(
+        "The same votes as **risk-on** (3 votes, calls SMH up), **neutral** (2, no call) "
+        "and **risk-off** (0-1, calls SMH down), scored on what SMH did next. Monthly and "
+        "weekly calls are sampled so periods don't overlap. The key column is **Edge**: "
+        "accuracy minus the accuracy of always calling \"up\" on the same dates. Chip "
+        "stocks rose on more days than they fell, so ~55% accuracy is the bar to beat, "
+        "not a result on its own."
+    )
+    direction = run_direction()
+    st.dataframe(direction, hide_index=True, width="stretch")
+    st.caption("z-score below -2 or above +2 = the edge is unlikely to be luck. "
+               "The rule was not tuned to improve these numbers.")
+    try:
+        backtest.save(results, direction)
+    except OSError:
+        pass
 
     equity, drawdown = charts.equity_and_drawdown(returns)
     st.plotly_chart(equity, width="stretch")
@@ -435,7 +508,7 @@ def page_backtest():
 
 # ---------- page flow ---------------------------------------------------------
 
-PAGES = ["Overview", "Group deep-dive", "My watchlist", "Drivers",
+PAGES = ["Overview", "Group deep-dive", "My watchlist", "Drivers", "Chain dynamics",
          "News, Policy & Earnings", "Geopolitics", "Backtest"]
 
 st.sidebar.title("Semiconductor Supply Chain Tracker")
@@ -461,6 +534,8 @@ else:
         page_watchlist(closes)
     elif page == "Drivers":
         page_drivers(closes)
+    elif page == "Chain dynamics":
+        page_chain_dynamics(closes)
     elif page == "News, Policy & Earnings":
         page_news(closes, load_news(), events)
     elif page == "Geopolitics":
