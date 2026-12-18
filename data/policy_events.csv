@@ -1,0 +1,21 @@
+date,title,category,link
+2022-08-04,China begins large-scale military drills around Taiwan after Pelosi visit,geopolitical,https://en.wikipedia.org/wiki/2022_Chinese_military_exercises_around_Taiwan
+2022-08-09,CHIPS and Science Act signed into law,chips_act,https://en.wikipedia.org/wiki/CHIPS_and_Science_Act
+2022-10-07,US Commerce (BIS) export controls on advanced AI chips and chipmaking tools to China,export_controls,https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China
+2023-04-08,"China ""Joint Sword"" drills around Taiwan after Tsai-McCarthy meeting",geopolitical,https://en.wikipedia.org/wiki/Joint_Sword
+2023-07-03,China announces export controls on gallium and germanium,geopolitical,
+2023-10-17,BIS updates AI chip export rules (closes A800/H800 loophole),export_controls,
+2024-04-08,TSMC Arizona CHIPS Act preliminary award of up to $6.6B,chips_act,
+2024-05-23,"China ""Joint Sword-2024A"" drills after Lai inauguration",geopolitical,https://en.wikipedia.org/wiki/Joint_Sword-2024A
+2024-10-14,"China ""Joint Sword-2024B"" drills around Taiwan",geopolitical,https://en.wikipedia.org/wiki/Joint_Sword-2024B
+2024-12-02,BIS expands controls on HBM memory and chipmaking equipment to China,export_controls,
+2024-12-03,China bans gallium germanium and antimony exports to the US,geopolitical,
+2025-01-03,Microsoft says it will spend about $80B on AI data centers in FY2025,capex,
+2025-01-13,US announces AI Diffusion Rule limiting AI chip exports by country,export_controls,
+2025-01-27,DeepSeek low-cost AI model triggers chip stock selloff,market,https://en.wikipedia.org/wiki/DeepSeek
+2025-04-01,"China ""Strait Thunder-2025A"" drills around Taiwan",geopolitical,
+2025-04-02,US announces broad reciprocal tariffs (Taiwan 32%; chips exempted for now),geopolitical,
+2025-04-04,China adds export controls on seven rare earth elements,geopolitical,
+2025-04-15,Nvidia discloses US license requirement for H20 chip sales to China,export_controls,
+2025-05-13,US rescinds the AI Diffusion Rule,export_controls,
+2025-10-09,China expands rare earth export controls,geopolitical,
