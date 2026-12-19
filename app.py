@@ -8,7 +8,7 @@ import streamlit as st
 
 from src import backtest, charts, config
 from src import data_fetcher as fetch
-from src import chain, earnings, geopolitics, news, signals, summary
+from src import chain, earnings, geopolitics, glossary, news, signals, summary
 from src import indicators as ind
 from src import watchlist
 
@@ -523,14 +523,37 @@ def page_backtest():
                "held up on data from after 2019.")
 
 
+def page_about():
+    st.header("About & glossary")
+    st.markdown(glossary.ABOUT)
+
+    st.subheader("What each page does")
+    for name, text in glossary.PAGES:
+        st.markdown(f"- **{name}:** {text}")
+
+    st.subheader("Glossary")
+    st.caption("Every technical term used in the dashboard, in plain English.")
+    for section, terms in glossary.GLOSSARY:
+        with st.expander(section, expanded=False):
+            for term, meaning in terms:
+                st.markdown(f"**{term}**: {meaning}")
+
+    st.subheader("Links")
+    st.markdown("- Source code and full method: "
+                "[GitHub repository](https://github.com/684nhanguy-debug/"
+                "semiconductor-supply-chain-tracker)")
+    st.caption(DISCLAIMER + " Past backtest results don't guarantee future performance.")
+
+
 # ---------- page flow ---------------------------------------------------------
 
 PAGES = ["Overview", "Group deep-dive", "My watchlist", "Drivers", "Chain dynamics",
-         "News, Policy & Earnings", "Geopolitics", "Backtest"]
+         "News, Policy & Earnings", "Geopolitics", "Backtest", "About & glossary"]
 
 st.sidebar.title("Semiconductor Supply Chain Tracker")
 page = st.sidebar.radio("Page", PAGES)
 st.sidebar.caption(DISCLAIMER)
+st.sidebar.caption("New here? Open **About & glossary** for what every page and term means.")
 st.sidebar.caption("Data: Yahoo Finance (yfinance) and GDELT. Prices cached 5 min, "
                    "news 30 min.")
 
@@ -540,6 +563,8 @@ st.caption("Equipment → Manufacturers → Designers → Memory → Big buyers.
 
 if page == "Backtest":
     page_backtest()
+elif page == "About & glossary":
+    page_about()
 else:
     closes = load_closes()
     events = load_events()
