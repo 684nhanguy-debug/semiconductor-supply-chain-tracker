@@ -1,6 +1,6 @@
 # Semiconductor Supply Chain Tracker
 
-**Live demo:** _add your Streamlit Community Cloud URL here_
+**Live demo:** https://semiconductor-supply-chain-tracker-78e9lyagoywgjj6xvitqcs.streamlit.app/
 
 A Streamlit dashboard that follows the AI chip supply chain as one connected system,
 from the companies that build chipmaking machines to the hyperscalers that buy the
