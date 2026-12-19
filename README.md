@@ -205,10 +205,12 @@ the finding that a liquid, heavily traded sector is hard to time with public pri
 
 ### What the chain dynamics show (3 years of weekly data)
 
-- **No link reliably leads another by a week.** Every lag-1 correlation between groups
-  fell inside the +/-0.16 noise band, so news reaches the whole chain within the same week.
-- **Same-day sensitivity to TSM** (past year): Memory beta 1.33, Equipment makers 1.09,
-  Manufacturers 1.00, Chip designers 0.81, AI power 0.51, Big buyers 0.24. A 10% TSM
+- **No link reliably leads another by a week.** Only 1 of the 25 lag-1 correlations
+  (Memory one week vs Chip designers the next, -0.20) fell outside the +/-0.16 noise band.
+  With 25 pairs tested, about one would cross the band by chance alone, so this is not
+  evidence of a lead. News reaches the whole chain within the same week.
+- **Same-day sensitivity to TSM** (past year): Memory beta 1.32, Equipment makers 1.08,
+  Manufacturers 0.98, Chip designers 0.81, AI power 0.52, Big buyers 0.24. A 10% TSM
   drop implies about -13% for memory but only about -2% for the hyperscalers.
 
 ## Design decisions
@@ -229,12 +231,18 @@ the finding that a liquid, heavily traded sector is hard to time with public pri
 - **Taiwan exposure** is the average move on TSM's 5 worst days of the past year. It
   is a simple, transparent measure of how much each link falls together with TSMC.
 - **Lead-lag on weekly returns.** Daily cross-day correlations are mostly noise; weekly
-  returns over 3 years give 151 points, and a +/-2/sqrt(n) band flags what is too small to trust.
+  returns over 3 years give about 157 points, and a +/-2/sqrt(n) band flags what is too small to trust.
 - **Betas, not predictions.** The shock simulator multiplies a past-year beta by the
   slider. It shows sensitivity, and R-squared is shown next to it so a low-fit beta
   isn't over-read.
 - **Accuracy against a baseline.** A direction model is scored against "always up",
   because in a rising sector 55% accuracy can mean no skill at all.
+- **US trading days only.** Currencies and futures also trade on some US market
+  holidays. Those rows are dropped, because one blank day would leave a 50-day average
+  empty for 50 days and add fake "no move" days to the group indexes.
+- **Backup news source.** GDELT often refuses shared cloud servers. When it does, the
+  Geopolitics feed uses Yahoo's news search for the same topics. Google News RSS was
+  ruled out because its terms allow personal use only.
 - **Caching.** Prices are cached for 5 minutes, and Yahoo and GDELT news for 30 minutes.
 - **Failing gracefully.** A missing ticker, earnings date or headline, or a GDELT
   refusal, shows a warning instead of crashing the app. GDELT allows one request
@@ -277,6 +285,7 @@ one of the categories `geopolitical`, `export_controls`, `chips_act`, `capex` or
 
 - Yahoo returns only the latest ~10 headlines per ticker, so the 7-day sentiment
   samples are small, and VADER, a general-purpose lexicon, can misread financial language.
-- GDELT is free and rate-limited. On a shared host such as Streamlit Cloud it may
-  sometimes refuse requests, and the page will show a warning when it does.
+- GDELT is free and rate-limited, and it often refuses requests from Streamlit Cloud.
+  The feed then falls back to Yahoo's news search, which has no country field, and the
+  headline-volume chart counts the feed's headlines instead of GDELT's 3-month timeline.
 - Yahoo Finance data is unofficial and can have gaps.

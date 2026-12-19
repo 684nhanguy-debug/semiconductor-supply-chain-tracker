@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
+import yfinance as yf
 
 from src import config
 
@@ -66,12 +67,42 @@ def get_gdelt_articles(days=14):
                 "country": article.get("sourcecountry", ""),
                 "topic": topic,
                 "link": article.get("url", ""),
+                "feed": "GDELT",
             })
     articles = pd.DataFrame(rows)
     if not articles.empty:
         articles = articles.dropna(subset=["date"]).drop_duplicates(subset=["link"])
         articles = articles.sort_values("date", ascending=False)
     return articles, failed
+
+
+@st.cache_data(ttl=config.NEWS_TTL, show_spinner="Searching Yahoo news as a backup...")
+def get_backup_articles(topics):
+    """Yahoo news search for topics GDELT did not answer. `topics` must be a tuple."""
+    rows = []
+    for topic in topics:
+        query, must_have = config.YAHOO_BACKUP_QUERIES[topic]
+        try:
+            results = yf.Search(query, news_count=20, max_results=1).news or []
+        except Exception:
+            continue
+        for item in results:
+            title = item.get("title", "")
+            if must_have and not any(w in title.lower() for w in must_have):
+                continue
+            rows.append({
+                "date": pd.to_datetime(item.get("providerPublishTime"), unit="s",
+                                       utc=True, errors="coerce"),
+                "title": title,
+                "source": item.get("publisher", ""),
+                "country": "",
+                "topic": topic,
+                "link": item.get("link", ""),
+            })
+    articles = pd.DataFrame(rows)
+    if not articles.empty:
+        articles = articles.dropna(subset=["date"]).drop_duplicates(subset=["link"])
+    return articles
 
 
 @st.cache_data(ttl=config.NEWS_TTL, show_spinner="Fetching GDELT news volume...")
@@ -109,9 +140,7 @@ def geo_feed(gdelt_articles, yf_news):
     """GDELT articles plus yfinance headlines tagged geopolitical, newest first."""
     parts = []
     if not gdelt_articles.empty:
-        g = gdelt_articles.copy()
-        g["feed"] = "GDELT"
-        parts.append(g)
+        parts.append(gdelt_articles)
     if not yf_news.empty:
         y = yf_news[yf_news["geopolitical"]].copy()
         y["country"] = ""

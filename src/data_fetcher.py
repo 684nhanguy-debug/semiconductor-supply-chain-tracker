@@ -52,7 +52,13 @@ def get_closes(tickers, period="5y"):
     data = get_market_data(tuple(sorted(tickers)), period)
     if data.empty:
         return pd.DataFrame()
-    return data["Close"].dropna(how="all")
+    closes = data["Close"].dropna(how="all")
+    # Currencies and futures also trade on some US market holidays. Those rows have
+    # no stock prices, and a single gap makes a 50-day average blank for 50 days,
+    # so keep US trading days only (days when SPY traded).
+    if "SPY" in closes.columns:
+        closes = closes[closes["SPY"].notna()]
+    return closes
 
 
 def get_ohlcv(ticker, period="5y"):
@@ -73,12 +79,23 @@ def missing_tickers(closes, wanted):
 
 @st.cache_data(ttl=config.MARKET_TTL, show_spinner=False)
 def get_next_earnings(ticker):
-    """Next earnings date from Ticker.calendar, or None if Yahoo has none."""
+    """Next earnings date, or None if Yahoo has none.
+
+    Tries Ticker.calendar first. Yahoo sometimes blocks that endpoint from cloud
+    servers, so it falls back to the earnings-dates table (the first future date).
+    """
     try:
         calendar = yf.Ticker(ticker).calendar
         dates = calendar.get("Earnings Date") if isinstance(calendar, dict) else None
         if dates:
             return pd.Timestamp(dates[0]).date()
+    except Exception:
+        pass
+    try:
+        table = yf.Ticker(ticker).get_earnings_dates(limit=4)
+        future = [ts for ts in table.index if ts >= pd.Timestamp.now(tz=ts.tz)]
+        if future:
+            return min(future).date()
     except Exception:
         pass
     return None

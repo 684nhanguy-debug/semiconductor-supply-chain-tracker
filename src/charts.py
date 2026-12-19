@@ -26,13 +26,13 @@ def add_events(fig, events, start, row=None):
     return fig
 
 
-def candlestick(bars, ticker, events=None, days=365):
+def candlestick(bars, ticker, events=None, days=252):
     """Price with 50/200-day MAs, volume and RSI(14), in three stacked panels."""
     close = bars["Close"]
     ma50 = ind.sma(close, config.MA_SHORT)
     ma200 = ind.sma(close, config.MA_LONG)
     rsi = ind.rsi(close, config.RSI_WINDOW)
-    view = bars.index[-days:]  # compute on full history, then show the last year
+    view = bars.index[-days:]  # compute on full history, then show the last 252 trading days
 
     fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.03,
                         row_heights=[0.6, 0.18, 0.22],
@@ -128,6 +128,7 @@ def heatmap(table, title, unit="%", height=330):
         text=np.round(values, 2), texttemplate="%{text:+.2f}" + unit,
         colorbar=dict(title=unit or "corr")))
     fig.update_layout(title=title, height=height, margin=dict(t=50, b=20))
+    fig.update_yaxes(autorange="reversed")  # first row on top, matching the table order
     return fig
 
 

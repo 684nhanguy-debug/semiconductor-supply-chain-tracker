@@ -114,8 +114,9 @@ def page_overview(closes, headlines):
     # Geopolitical news volume
     st.subheader("Geopolitical news volume (Taiwan / China / chips)")
     if geo is None:
-        st.warning("GDELT did not answer (it rate-limits to one request every 5 seconds). "
-                   "Reload in a minute.")
+        st.warning("GDELT did not answer, so headline volume is unavailable right now. "
+                   "It allows one request every 5 seconds and often refuses shared cloud "
+                   "servers; reload later.")
     else:
         above = geo["this_week"] > geo["average"]
         st.metric("Articles per day, last 7 days",
@@ -286,7 +287,8 @@ def page_chain_dynamics(closes):
                                    "column's return in week t+1", unit="", height=400),
                     width="stretch")
     st.caption(f"Based on {len(weekly)} weeks over the last 3 years. Values inside "
-               f"+/-{band:.2f} are too small to tell apart from noise. Near-zero values "
+               f"+/-{band:.2f} are too small to tell apart from noise. With 25 pairs, "
+               "one or two crossing that band by chance alone is expected. Near-zero values "
                "mean the market prices news into the whole chain within the same week.")
 
     col1, col2 = st.columns(2)
@@ -397,8 +399,13 @@ def page_geopolitics(closes, headlines):
 
     articles, failed = geopolitics.get_gdelt_articles()
     if failed:
-        st.warning(f"GDELT did not answer for: {', '.join(failed)} (rate limit or outage). "
-                   "Showing what came back; reload in a few minutes for the rest.")
+        backup = geopolitics.get_backup_articles(tuple(failed))
+        st.info(f"GDELT did not answer for: {', '.join(failed)} (it often rate-limits "
+                f"shared cloud servers). Using Yahoo's news search for those topics "
+                f"instead ({len(backup)} headlines; country is not available there).")
+        if not backup.empty:
+            backup["feed"] = "Yahoo search"
+            articles = pd.concat([articles, backup]) if not articles.empty else backup
     feed = geopolitics.geo_feed(articles, headlines)
 
     st.subheader("Geopolitical news volume vs Taiwan prices")
@@ -435,14 +442,14 @@ def page_geopolitics(closes, headlines):
     else:
         st.warning("No TSM data, so exposure cannot be computed.")
 
-    st.subheader("Feed: GDELT searches + geopolitical yfinance headlines")
+    st.subheader("Feed: keyword searches + geopolitical yfinance headlines")
     if feed.empty:
         st.warning("No geopolitical headlines right now.")
     else:
         topic = st.selectbox("Topic", ["All"] + sorted(feed["topic"].unique()))
         shown = feed if topic == "All" else feed[feed["topic"] == topic]
         shown = shown.assign(date=shown["date"].dt.strftime("%Y-%m-%d %H:%M"))
-        st.dataframe(shown[["date", "source", "country", "topic", "title", "link"]],
+        st.dataframe(shown[["date", "feed", "source", "country", "topic", "title", "link"]],
                      hide_index=True, width="stretch",
                      column_config={"link": st.column_config.LinkColumn("link")})
 

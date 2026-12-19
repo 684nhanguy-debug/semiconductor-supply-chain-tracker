@@ -61,7 +61,8 @@ def group_index(closes, tickers):
     tickers = [t for t in tickers if t in closes.columns]
     if not tickers:
         return pd.Series(dtype=float)
-    daily = closes[tickers].pct_change().mean(axis=1, skipna=True)
+    prices = closes[tickers].dropna(how="all")  # skip days none of them traded
+    daily = prices.pct_change().mean(axis=1, skipna=True)
     daily = daily.iloc[1:].fillna(0)
     return 100 * (1 + daily).cumprod()
 

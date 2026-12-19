@@ -94,6 +94,15 @@ GDELT_QUERIES = {
     "TSMC": "TSMC",
     "Rare earths": '"rare earths"',
 }
+# Backup when GDELT refuses (it often blocks cloud servers): Yahoo's news search.
+# topic -> (search words, words a title must contain, or None to keep every result)
+YAHOO_BACKUP_QUERIES = {
+    "Taiwan semiconductor": ("Taiwan semiconductor", None),
+    "China export controls": ("export controls", None),
+    "Chip tariffs": ("tariffs", ["chip", "semiconductor", "tsmc", "nvidia", "taiwan"]),
+    "TSMC": ("TSMC", None),
+    "Rare earths": ("rare earths", None),
+}
 # A yfinance headline containing any of these words is tagged "geopolitical".
 GEO_KEYWORDS = [
     "taiwan", "china", "chinese", "beijing", "tariff", "sanction",
