@@ -6,3 +6,4 @@ __pycache__/
 _net_preview.html
 *.docx
 *.pdf
+.claude/

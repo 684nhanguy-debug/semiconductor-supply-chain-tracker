@@ -40,3 +40,8 @@ US Commerce Department, BLS, company filings. Most dependency weights are estima
 - `src/hhi.py`: market concentration
 - `src/network_view.py`: interactive network (pyvis)
 - `src/charts.py`, `src/impact.py`, `src/market.py`, `src/methodology.py`, `src/data.py`
+
+## Docs
+- [FINDINGS.md](FINDINGS.md): one-page memo on what the data shows, with recommendations
+- [WALKTHROUGH.md](WALKTHROUGH.md): how data flows from the files to the dashboard, one full worked example, and quiz questions
+- [INTERVIEW_PREP.md](INTERVIEW_PREP.md): 15 likely interview questions with short answers
