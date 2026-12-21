@@ -1,0 +1,59 @@
+{
+  "_about": "One-click scenarios. shocks = company id -> % of output lost. Severities are estimates chosen to match the description; recovery_weeks says how long the hit companies take to restore output.",
+  "presets": [
+    {
+      "name": "Taiwan blockade",
+      "description": "A naval blockade stops shipments in and out of Taiwan for a year or more.",
+      "shocks": {"TSMC": 100, "TSMC_COWOS": 100, "ASE": 100, "MU": 50, "FOXCONN": 50, "QUANTA": 70, "WISTRON": 70},
+      "recovery_weeks": 104,
+      "event_tag": "taiwan",
+      "basis": "Taiwan holds 92% of sub-10nm capacity (SIA/BCG 2021). Micron makes much of its DRAM/HBM in Taiwan; Foxconn, Quanta and Wistron also build racks in Mexico and the US, so they are only partly hit (estimate).",
+      "source": "SIA/BCG 2021", "url": "https://www.semiconductors.org/wp-content/uploads/2021/03/SIA-BCG_Global-Value-Chain_2-pager.pdf"
+    },
+    {
+      "name": "Taiwan earthquake (2024-style)",
+      "description": "A major earthquake briefly halts Taiwanese fabs, like the April 2024 Hualien quake.",
+      "shocks": {"TSMC": 30, "TSMC_COWOS": 30, "ASE": 20, "MU": 10},
+      "recovery_weeks": 2,
+      "event_tag": "taiwan",
+      "basis": "After the 2024 quake TSMC said over 70% of tools were back within 10 hours, so the hit is short (estimate of 30% lost, 2-week recovery).",
+      "source": "Supply Chain Dive (TSMC statement)", "url": "https://www.supplychaindive.com/news/taiwan-earthquake-impact-semiconductor-supply-chain-tsmc-micron/712388/"
+    },
+    {
+      "name": "US export ban on China",
+      "description": "China's leading foundry is fully cut off from US-linked tools and customers.",
+      "shocks": {"SMIC": 100},
+      "recovery_weeks": 104,
+      "event_tag": "export_ban",
+      "basis": "SMIC already sits outside the US-led AI chain because of the 2022 export rules, so the model expects little downstream damage. That is itself a finding.",
+      "source": "US export controls (Oct 2022)", "url": "https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China"
+    },
+    {
+      "name": "Japan earthquake",
+      "description": "A major earthquake hits Japan's materials and equipment makers, like the 2011 Tohoku quake.",
+      "shocks": {"SHINETSU": 50, "SUMCO": 50, "JSR": 50, "TOK": 50, "TEL": 30, "ADVANTEST": 30, "KIOXIA": 50, "SNDK": 50, "MU": 15},
+      "recovery_weeks": 12,
+      "event_tag": "japan",
+      "basis": "In 2011, Japanese wafer and materials plants were shut for weeks to months. Severities and the 12-week recovery are estimates.",
+      "source": "Wikipedia (2011 Tohoku earthquake)", "url": "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami"
+    },
+    {
+      "name": "Korea memory disruption",
+      "description": "A disruption in South Korea (power grid failure, conflict, or export curbs on materials) hits the two biggest memory makers.",
+      "shocks": {"SKHYNIX": 80, "SAMSUNG_MEM": 80, "SAMSUNG_FDY": 50, "AMKR": 30},
+      "recovery_weeks": 26,
+      "event_tag": "korea",
+      "basis": "SK hynix and Samsung make ~81% of HBM (TrendForce 2025 projection). Severities are estimates.",
+      "source": "TrendForce HBM projection", "url": "https://www.trendforce.com/news/2025/08/15/news-samsungs-dram-market-share-reportedly-plunges-to-33-in-h1-bets-on-hbm-and-ddr5-recovery/"
+    },
+    {
+      "name": "ASML halt",
+      "description": "ASML stops shipping machines, parts and service (for example, a Dutch export freeze).",
+      "shocks": {"ASML": 100},
+      "recovery_weeks": 52,
+      "event_tag": "export_ban",
+      "basis": "ASML is the only EUV supplier. Fabs keep running for a while on installed tools, which the inventory buffer and slower recovery represent (estimate).",
+      "source": "ASML sole EUV supplier", "url": "https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na"
+    }
+  ]
+}

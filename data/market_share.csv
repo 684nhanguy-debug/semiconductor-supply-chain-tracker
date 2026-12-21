@@ -1,0 +1,71 @@
+step,company,share_pct,status,source,source_date,url
+Foundry,TSMC,70.2,reported,TrendForce 2Q25 foundry revenue ranking,2025-09-01,https://www.trendforce.com/presscenter/news/20250901-12691.html
+Foundry,Samsung Foundry,7.3,reported,TrendForce 2Q25 foundry revenue ranking,2025-09-01,https://www.trendforce.com/presscenter/news/20250901-12691.html
+Foundry,SMIC,5.1,reported,TrendForce 2Q25 foundry revenue ranking,2025-09-01,https://www.trendforce.com/presscenter/news/20250901-12691.html
+Foundry,UMC,4.4,reported,TrendForce 2Q25 foundry revenue ranking,2025-09-01,https://www.trendforce.com/presscenter/news/20250901-12691.html
+Foundry,GlobalFoundries,3.9,reported,TrendForce 2Q25 foundry revenue ranking,2025-09-01,https://www.trendforce.com/presscenter/news/20250901-12691.html
+HBM memory,SK Hynix,52.3,reported (projection),TrendForce 2025 HBM share projection,2025-08-15,https://www.trendforce.com/news/2025/08/15/news-samsungs-dram-market-share-reportedly-plunges-to-33-in-h1-bets-on-hbm-and-ddr5-recovery/
+HBM memory,Samsung Memory,28.7,reported (projection),TrendForce 2025 HBM share projection,2025-08-15,https://www.trendforce.com/news/2025/08/15/news-samsungs-dram-market-share-reportedly-plunges-to-33-in-h1-bets-on-hbm-and-ddr5-recovery/
+HBM memory,Micron,19.0,reported (projection),TrendForce 2025 HBM share projection,2025-08-15,https://www.trendforce.com/news/2025/08/15/news-samsungs-dram-market-share-reportedly-plunges-to-33-in-h1-bets-on-hbm-and-ddr5-recovery/
+DRAM,SK Hynix,33.2,reported,TrendForce 3Q25 DRAM revenue ranking,2025-11-26,https://www.trendforce.com/presscenter/news/20251126-12802.html
+DRAM,Samsung Memory,32.6,reported,TrendForce 3Q25 DRAM revenue ranking,2025-11-26,https://www.trendforce.com/presscenter/news/20251126-12802.html
+DRAM,Micron,25.7,reported,TrendForce 3Q25 DRAM revenue ranking,2025-11-26,https://www.trendforce.com/presscenter/news/20251126-12802.html
+Flash storage (NAND),Samsung Memory,27.9,reported,TrendForce 3Q26 NAND revenue ranking,2026-12-02,https://www.trendforce.com/presscenter/news/20261202-13336.html
+Flash storage (NAND),SK Hynix,21.0,estimate,Ranked #2 in TrendForce 3Q26 but share not captured; 22.1% in 4Q25 so ~21% assumed,2026-12-02,https://www.trendforce.com/presscenter/news/20261202-13336.html
+Flash storage (NAND),Kioxia,15.0,reported,TrendForce 3Q26 NAND revenue ranking,2026-12-02,https://www.trendforce.com/presscenter/news/20261202-13336.html
+Flash storage (NAND),Micron,14.5,reported,TrendForce 3Q26 NAND revenue ranking,2026-12-02,https://www.trendforce.com/presscenter/news/20261202-13336.html
+Flash storage (NAND),Sandisk,11.0,reported,TrendForce 3Q26 NAND revenue ranking,2026-12-02,https://www.trendforce.com/presscenter/news/20261202-13336.html
+EUV lithography,ASML,100,reported,ASML is the sole EUV lithography supplier,2026-09-14,https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na
+Lithography (all),ASML,90,estimate,Estimates range 83-94% (JPMorgan 94% for 2025; Tom's Hardware ~83%); midpoint used,2026-09-14,https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na
+Lithography (all),Nikon,5,estimate,Remainder split between Nikon and Canon (DUV only),2026-09-14,https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na
+Lithography (all),Canon,5,estimate,Remainder split between Nikon and Canon (DUV only),2026-09-14,https://www.thestar.com.my/tech/tech-news/2026/09/14/analysis-asml-extends-chipmaking-dominance-as-customers-embrace-high-na
+Process equipment (all WFE),ASML,27,estimate,2024 company revenue / Gartner 2024 WFE total ($111.6B),2025-04-01,https://www.gartner.com/en/documents/6430207
+Process equipment (all WFE),Applied Materials,18,estimate,2024 company revenue / Gartner 2024 WFE total ($111.6B),2025-04-01,https://www.gartner.com/en/documents/6430207
+Process equipment (all WFE),Lam Research,13,estimate,2024 company revenue / Gartner 2024 WFE total ($111.6B),2025-04-01,https://www.gartner.com/en/documents/6430207
+Process equipment (all WFE),Tokyo Electron,11,estimate,2024 company revenue / Gartner 2024 WFE total ($111.6B),2025-04-01,https://www.gartner.com/en/documents/6430207
+Process equipment (all WFE),KLA,9,estimate,2024 company revenue / Gartner 2024 WFE total ($111.6B),2025-04-01,https://www.gartner.com/en/documents/6430207
+Test equipment,Advantest,50,reported (2023),Advantest ~50% vs Teradyne ~30% in 2023 (KR-Asia); duopoly >90% in 2024 (Counterpoint),2025-04-01,https://www.counterpointresearch.com/insight/semiconductor-test-equipment-makers-revenue-grows-18-yoy-in-2024-on-strong-ai-compute-hbm-dram-demand
+Test equipment,Teradyne,30,reported (2023),Advantest ~50% vs Teradyne ~30% in 2023 (KR-Asia); duopoly >90% in 2024 (Counterpoint),2025-04-01,https://www.counterpointresearch.com/insight/semiconductor-test-equipment-makers-revenue-grows-18-yoy-in-2024-on-strong-ai-compute-hbm-dram-demand
+Silicon wafers,Shin-Etsu,30,estimate,Ranked #1 by trade press; share estimated,2024-06-01,https://marklapedus.substack.com/p/silicon-wafer-biz-to-recover-after
+Silicon wafers,SUMCO,23,estimate,Ranked #2 by trade press; share estimated,2024-06-01,https://marklapedus.substack.com/p/silicon-wafer-biz-to-recover-after
+Silicon wafers,GlobalWafers,16,estimate,Ranked #3 by trade press; share estimated,2024-06-01,https://marklapedus.substack.com/p/silicon-wafer-biz-to-recover-after
+Silicon wafers,Siltronic,12,estimate,Share estimated,2024-06-01,https://marklapedus.substack.com/p/silicon-wafer-biz-to-recover-after
+Silicon wafers,SK Siltron,11,estimate,Share estimated,2024-06-01,https://marklapedus.substack.com/p/silicon-wafer-biz-to-recover-after
+Photoresist,Tokyo Ohka,26,estimate,TOK ranked #1; Japanese firms ~90% of EUV resist (QYResearch via Digital Today),2025-01-01,https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era
+Photoresist,JSR,22,reported,GII Research: JSR ~22% of photoresist in 2024,2025-01-01,https://www.gii.tw/report/moi2065512-euv-photoresist-materials-market-share-analysis.html
+Photoresist,Shin-Etsu,14,estimate,Ranked #3 (Tom's Hardware); share estimated,2025-01-01,https://www.tomshardware.com/tech-industry/jsr-builds-first-taiwan-photoresist-plant-as-japanese-materials-makers-race-to-embed-next-to-tsmc
+Photoresist,DuPont,12,estimate,Share estimated,2025-01-01,https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era
+Photoresist,Fujifilm,10,estimate,Share estimated,2025-01-01,https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era
+Industrial gases,Linde,32,reported (2020),Statista industrial gases market share,2021-01-01,https://www.statista.com/statistics/933494/global-market-share-industrial-gases-by-company/
+Industrial gases,Air Liquide,31,reported (2020),Statista industrial gases market share,2021-01-01,https://www.statista.com/statistics/933494/global-market-share-industrial-gases-by-company/
+Industrial gases,Air Products,10,estimate,Top 3 hold ~70% (HydrogenFuelNews 2025) so ~10% left for Air Products,2025-11-01,https://www.hydrogenfuelnews.com/industrial-gases-market-linde-air-liquide-and-air-products-control-70/8573749
+Design software (EDA),Synopsys,32,reported,TrendForce 2024 EDA shares (via industry report),2026-03-20,https://pdf.dfcfw.com/pdf/H3_AP202603201820667118_1.pdf
+Design software (EDA),Cadence,29,reported,TrendForce 2024 EDA shares (via industry report),2026-03-20,https://pdf.dfcfw.com/pdf/H3_AP202603201820667118_1.pdf
+Design software (EDA),Siemens EDA,13,reported,TrendForce 2024 EDA shares (via industry report),2026-03-20,https://pdf.dfcfw.com/pdf/H3_AP202603201820667118_1.pdf
+Advanced packaging (CoWoS-class),TSMC CoWoS,82,estimate,TSMC ~75k wafers/month vs ASE+Amkor ~17k (TrendForce Jan 2025; DIGITIMES forecast),2025-12-08,https://www.trendforce.com/news/2025/12/08/news-tsmcs-cowos-l-s-reportedly-fully-booked-osat-partners-step-up-with-ases-cowop-in-focus
+Advanced packaging (CoWoS-class),ASE,12,estimate,Share of CoWoS-class capacity estimated from ASE/SPIL outsourcing reports,2025-12-08,https://www.trendforce.com/news/2025/12/08/news-tsmcs-cowos-l-s-reportedly-fully-booked-osat-partners-step-up-with-ases-cowop-in-focus
+Advanced packaging (CoWoS-class),Amkor,6,estimate,Share of CoWoS-class capacity estimated,2025-12-08,https://www.trendforce.com/news/2025/12/08/news-tsmcs-cowos-l-s-reportedly-fully-booked-osat-partners-step-up-with-ases-cowop-in-focus
+Packaging & test (OSAT),ASE,44.6,reported,TrendForce 2024 top-10 OSAT ranking (share of top-10 revenue),2025-05-13,https://www.trendforce.com/presscenter/news/20250513-12577.html
+Packaging & test (OSAT),Amkor,15.2,reported,TrendForce 2024 top-10 OSAT ranking (share of top-10 revenue),2025-05-13,https://www.trendforce.com/presscenter/news/20250513-12577.html
+Packaging & test (OSAT),JCET,10.2,reported,TrendForce 2024 top-10 OSAT ranking (share of top-10 revenue),2025-05-13,https://www.trendforce.com/presscenter/news/20250513-12577.html
+Packaging & test (OSAT),Tongfu,8.0,reported,TrendForce 2024 top-10 OSAT ranking ($3.32B of $41.56B),2025-05-13,https://www.trendforce.com/presscenter/news/20250513-12577.html
+AI chips,Nvidia,85,reported,Futurum Group Q4 2024 data center AI processors,2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+AI chips,AMD,6,reported,Futurum Group Q4 2024 data center AI processors,2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+AI chips,Google TPU,3,estimate,Remaining ~9% split among custom chips (estimate),2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+AI chips,Broadcom (custom),3,estimate,Remaining ~9% split among custom chips (estimate),2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+AI chips,AWS Trainium,2,estimate,Remaining ~9% split among custom chips (estimate),2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+AI chips,Marvell (custom),1,estimate,Remaining ~9% split among custom chips (estimate),2025-03-01,https://futurumgroup.com/press-release/4q-2024-record-sales-of-32-6b-for-data-center-ai-processors-and-accelerators/
+Server CPUs (x86),Intel,53.8,reported,Mercury Research Q1 2026 x86 server revenue share,2026-05-01,https://www.tomshardware.com/pc-components/cpus/amd-reaches-46-percent-of-server-x86-cpu-revenue-intel-still-controls-70-percent-of-the-consumer-pc-market-share
+Server CPUs (x86),AMD,46.2,reported,Mercury Research Q1 2026 x86 server revenue share,2026-05-01,https://www.tomshardware.com/pc-components/cpus/amd-reaches-46-percent-of-server-x86-cpu-revenue-intel-still-controls-70-percent-of-the-consumer-pc-market-share
+AI server assembly,Foxconn,40,estimate,TrendForce says Foxconn leads Nvidia racks; no shares published,2025-07-24,https://www.trendforce.com/presscenter/news/20250724-12653.html
+AI server assembly,Quanta,20,estimate,No shares published; estimate,2025-07-24,https://www.trendforce.com/presscenter/news/20250724-12653.html
+AI server assembly,Wistron,15,estimate,No shares published; estimate (incl. Wiwynn),2025-07-24,https://www.trendforce.com/presscenter/news/20250724-12653.html
+AI server assembly,Supermicro,10,estimate,No shares published; estimate,2025-07-24,https://www.trendforce.com/presscenter/news/20250724-12653.html
+AI server assembly,Dell,8,estimate,No shares published; estimate,2025-07-24,https://www.trendforce.com/presscenter/news/20250724-12653.html
+Data center networking,Nvidia,21.5,reported,IDC 1Q26 data center Ethernet switch share,2026-06-17,https://www.idc.com/resource-center/blog/nvidia-becomes-1-in-datacenter-ethernet-switching-as-1q26-market-surges-39-8-to-15-4-billion/
+Data center networking,Arista,20.7,reported,IDC 1Q26 data center Ethernet switch share,2026-06-17,https://www.idc.com/resource-center/blog/nvidia-becomes-1-in-datacenter-ethernet-switching-as-1q26-market-surges-39-8-to-15-4-billion/
+Data center networking,Cisco,15,estimate,Cisco data center segment share not captured; estimate,2026-06-17,https://www.idc.com/resource-center/blog/nvidia-becomes-1-in-datacenter-ethernet-switching-as-1q26-market-surges-39-8-to-15-4-billion/
+Cloud data centers,AWS,29,reported,Synergy Research Q3 2025 cloud infrastructure share,2025-11-20,https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher
+Cloud data centers,Microsoft,20,reported,Synergy Research Q3 2025 cloud infrastructure share,2025-11-20,https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher
+Cloud data centers,Google Cloud,13,reported,Synergy Research Q3 2025 cloud infrastructure share,2025-11-20,https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher
+Cloud data centers,Oracle,3,reported,Synergy Research Q3 2025 cloud infrastructure share,2025-11-20,https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher

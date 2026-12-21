@@ -1,0 +1,315 @@
+{
+  "_about": "Story mode reads a made-up scenario with simple keyword matching (no AI). Only WHERE it hits and HOW BAD matter; the cause is ignored.",
+  "company_names": {
+    "SNPS": [
+      "synopsys"
+    ],
+    "CDNS": [
+      "cadence"
+    ],
+    "ARM": [
+      "arm holdings",
+      "arm ltd",
+      "arm chips"
+    ],
+    "SHINETSU": [
+      "shin-etsu",
+      "shin etsu",
+      "shinetsu"
+    ],
+    "SUMCO": [
+      "sumco"
+    ],
+    "JSR": [
+      "jsr"
+    ],
+    "TOK": [
+      "tokyo ohka",
+      "tok"
+    ],
+    "LINDE": [
+      "linde"
+    ],
+    "ASML": [
+      "asml",
+      "veldhoven"
+    ],
+    "AMAT": [
+      "applied materials",
+      "amat"
+    ],
+    "LRCX": [
+      "lam research"
+    ],
+    "TEL": [
+      "tokyo electron"
+    ],
+    "KLAC": [
+      "kla"
+    ],
+    "ADVANTEST": [
+      "advantest"
+    ],
+    "TER": [
+      "teradyne"
+    ],
+    "TSMC": [
+      "tsmc",
+      "taiwan semiconductor",
+      "taiwan semi"
+    ],
+    "TSMC_COWOS": [
+      "cowos",
+      "advanced packaging",
+      "tsmc",
+      "taiwan semiconductor"
+    ],
+    "SAMSUNG_FDY": [
+      "samsung foundry",
+      "samsung"
+    ],
+    "INTEL_FDY": [
+      "intel foundry",
+      "intel fab",
+      "intel fabs",
+      "intel"
+    ],
+    "GFS": [
+      "globalfoundries",
+      "global foundries",
+      "gf"
+    ],
+    "SMIC": [
+      "smic"
+    ],
+    "SKHYNIX": [
+      "sk hynix",
+      "hynix",
+      "skhynix"
+    ],
+    "SAMSUNG_MEM": [
+      "samsung memory",
+      "samsung"
+    ],
+    "MU": [
+      "micron"
+    ],
+    "KIOXIA": [
+      "kioxia"
+    ],
+    "SNDK": [
+      "sandisk"
+    ],
+    "ASE": [
+      "ase group",
+      "ase"
+    ],
+    "AMKR": [
+      "amkor"
+    ],
+    "NVDA": [
+      "nvidia",
+      "jensen"
+    ],
+    "AMD": [
+      "amd"
+    ],
+    "AVGO": [
+      "broadcom"
+    ],
+    "MRVL": [
+      "marvell"
+    ],
+    "INTC": [
+      "intel"
+    ],
+    "GOOG_TPU": [
+      "tpu",
+      "google"
+    ],
+    "AWS_TRN": [
+      "trainium",
+      "amazon"
+    ],
+    "FOXCONN": [
+      "foxconn",
+      "hon hai"
+    ],
+    "QUANTA": [
+      "quanta"
+    ],
+    "WISTRON": [
+      "wistron",
+      "wiwynn"
+    ],
+    "SMCI": [
+      "supermicro",
+      "super micro"
+    ],
+    "DELL": [
+      "dell"
+    ],
+    "ANET": [
+      "arista"
+    ],
+    "MSFT": [
+      "microsoft",
+      "azure"
+    ],
+    "GOOGLE": [
+      "google cloud",
+      "google"
+    ],
+    "AWS": [
+      "aws",
+      "amazon"
+    ],
+    "META": [
+      "meta",
+      "facebook"
+    ],
+    "ORCL": [
+      "oracle"
+    ]
+  },
+  "places": {
+    "Taiwan": [
+      "taiwan",
+      "taipei",
+      "hsinchu",
+      "tainan",
+      "kaohsiung",
+      "taichung"
+    ],
+    "Japan": [
+      "japan",
+      "tokyo",
+      "osaka",
+      "kumamoto",
+      "kyushu",
+      "hokkaido",
+      "japanese",
+      "fuji",
+      "mount fuji",
+      "hiroshima"
+    ],
+    "South Korea": [
+      "south korea",
+      "korea",
+      "seoul",
+      "icheon",
+      "pyeongtaek",
+      "korean"
+    ],
+    "China": [
+      "china",
+      "beijing",
+      "shanghai",
+      "shenzhen",
+      "chinese"
+    ],
+    "Netherlands": [
+      "netherlands",
+      "holland",
+      "dutch",
+      "amsterdam",
+      "eindhoven"
+    ],
+    "United States": [
+      "united states",
+      "usa",
+      "america",
+      "arizona",
+      "texas",
+      "oregon",
+      "silicon valley",
+      "california",
+      "new york"
+    ],
+    "United Kingdom": [
+      "united kingdom",
+      "england",
+      "cambridge",
+      "britain",
+      "london"
+    ],
+    "_regions": {
+      "asia": [
+        "Taiwan",
+        "Japan",
+        "South Korea",
+        "China"
+      ],
+      "east asia": [
+        "Taiwan",
+        "Japan",
+        "South Korea",
+        "China"
+      ],
+      "europe": [
+        "Netherlands",
+        "United Kingdom"
+      ],
+      "pacific": [
+        "Taiwan",
+        "Japan"
+      ]
+    }
+  },
+  "severity_words": {
+    "obliterates": 100,
+    "obliterate": 100,
+    "destroys": 100,
+    "destroy": 100,
+    "wipes out": 100,
+    "wipe out": 100,
+    "stomps": 100,
+    "stomp": 100,
+    "levels": 100,
+    "flattens": 100,
+    "nukes": 100,
+    "erases": 100,
+    "devastates": 80,
+    "wrecks": 80,
+    "smashes": 80,
+    "cripples": 80,
+    "shuts down": 80,
+    "blockades": 80,
+    "blockade": 80,
+    "attacks": 50,
+    "attack": 50,
+    "floods": 50,
+    "flood": 50,
+    "damages": 50,
+    "damage": 50,
+    "hits": 50,
+    "burns": 50,
+    "storms": 50,
+    "disrupts": 35,
+    "disrupt": 35,
+    "shakes": 35,
+    "delays": 20,
+    "delay": 20,
+    "slows": 20,
+    "slow": 20,
+    "annoys": 10,
+    "scares": 10,
+    "visits": 5
+  },
+  "default_severity": 50,
+  "path_words": [
+    "heads for",
+    "head for",
+    "heads to",
+    "moves on to",
+    "moves to",
+    "goes to",
+    "continues to",
+    "then",
+    "next",
+    "after that",
+    "and finally"
+  ],
+  "escalation_per_step": 0.2,
+  "no_effect_message": "This scenario doesn't hit any part of the chip supply chain, so it has no effect."
+}

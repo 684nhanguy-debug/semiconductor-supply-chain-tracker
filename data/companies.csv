@@ -1,0 +1,47 @@
+id,name,ticker,column,step,country,makes_here,ai_chip_share,notes
+SNPS,Synopsys,SNPS,0,Design software & IP,United States,0,,EDA software; no factories
+CDNS,Cadence,CDNS,0,Design software & IP,United States,0,,EDA software; no factories
+ARM,Arm,ARM,0,Design software & IP,United Kingdom,0,,CPU instruction-set and core IP (used in Nvidia Grace and cloud CPUs)
+SHINETSU,Shin-Etsu,4063.T,1,Silicon wafers,Japan,1,,Largest silicon wafer maker; also makes photoresist
+SUMCO,SUMCO,3436.T,1,Silicon wafers,Japan,1,,Second-largest silicon wafer maker
+JSR,JSR,,1,Photoresist,Japan,1,,Photoresist maker; taken private by JIC in 2024 so no live ticker
+TOK,Tokyo Ohka,4186.T,1,Photoresist,Japan,1,,Photoresist maker (TOK)
+LINDE,Linde,LIN,1,Industrial gases,Global,0,,Gas plants sit next to fabs worldwide so no single country
+ASML,ASML,ASML,2,Lithography,Netherlands,1,,Only maker of EUV lithography machines
+AMAT,Applied Materials,AMAT,2,Process equipment,United States,1,,Deposition / etch / implant tools
+LRCX,Lam Research,LRCX,2,Process equipment,United States,1,,Etch and deposition tools (heavy in memory)
+TEL,Tokyo Electron,8035.T,2,Process equipment,Japan,1,,Coater/developer tracks paired with EUV scanners; etch; deposition
+KLAC,KLA,KLAC,2,Process equipment,United States,1,,Inspection and metrology tools
+ADVANTEST,Advantest,6857.T,2,Test equipment,Japan,1,,Chip testers (GPU and HBM test)
+TER,Teradyne,TER,2,Test equipment,United States,1,,Chip testers
+TSMC,TSMC,TSM,3,Foundry,Taiwan,1,,Makes nearly all leading-edge AI chips
+SAMSUNG_FDY,Samsung Foundry,005930.KS,3,Foundry,South Korea,1,,Samsung's contract chipmaking arm (same ticker as Samsung Memory)
+INTEL_FDY,Intel Foundry,INTC,3,Foundry,United States,1,,Intel's own fabs (same ticker as Intel)
+GFS,GlobalFoundries,GFS,3,Foundry,United States,1,,Mature-node foundry
+SMIC,SMIC,0981.HK,3,Foundry,China,1,,China's largest foundry; largely outside the US-led AI chain because of export rules
+SKHYNIX,SK Hynix,000660.KS,3,Memory,South Korea,1,,Leading HBM supplier
+SAMSUNG_MEM,Samsung Memory,005930.KS,3,Memory,South Korea,1,,DRAM/HBM/NAND (same ticker as Samsung Foundry)
+MU,Micron,MU,3,Memory,Taiwan,1,,US company; most DRAM/HBM made in Taiwan and Japan
+KIOXIA,Kioxia,285A.T,3,Flash storage,Japan,1,,NAND flash (shares fabs with Sandisk)
+SNDK,Sandisk,SNDK,3,Flash storage,Japan,1,,NAND flash (joint-venture fabs with Kioxia in Japan)
+TSMC_COWOS,TSMC CoWoS,TSM,4,Advanced packaging,Taiwan,1,,TSMC's advanced packaging that joins GPU dies with HBM (same ticker as TSMC)
+ASE,ASE,ASX,4,Packaging & test (OSAT),Taiwan,1,,Largest outsourced packaging and test company
+AMKR,Amkor,AMKR,4,Packaging & test (OSAT),South Korea,1,,Second-largest OSAT; big sites in Korea and the Philippines
+NVDA,Nvidia,NVDA,5,AI chips,United States,0,0.85,GPUs + Grace CPU + Mellanox networking; fabless
+AMD,AMD,AMD,5,AI chips,United States,0,0.06,Instinct GPUs + EPYC CPUs; fabless
+AVGO,Broadcom,AVGO,5,AI chips,United States,0,0.03,Custom AI chips (TPU co-design and others) + Ethernet switch chips; fabless
+MRVL,Marvell,MRVL,5,AI chips,United States,0,0.01,Custom AI chips (Trainium partner) + networking chips; fabless
+INTC,Intel,INTC,5,Server CPUs,United States,0,,Xeon CPUs used in many AI servers
+GOOG_TPU,Google TPU,GOOGL,5,AI chips,United States,0,0.03,Google's in-house AI chip
+AWS_TRN,AWS Trainium,AMZN,5,AI chips,United States,0,0.02,Amazon's in-house AI chip
+FOXCONN,Foxconn,2317.TW,6,AI servers,Taiwan,1,,Largest builder of Nvidia AI server racks
+QUANTA,Quanta,2382.TW,6,AI servers,Taiwan,1,,AI server builder for Meta / AWS / Google
+WISTRON,Wistron,3231.TW,6,AI servers,Taiwan,1,,AI server builder (includes Wiwynn)
+SMCI,Supermicro,SMCI,6,AI servers,United States,1,,AI server builder
+DELL,Dell,DELL,6,AI servers,United States,0,,AI server builder (uses contract manufacturers)
+ANET,Arista,ANET,6,Networking,United States,0,,Data center Ethernet switches; fabless
+MSFT,Microsoft,MSFT,7,Data centers,United States,0,,Azure
+GOOGLE,Google Cloud,GOOGL,7,Data centers,United States,0,,Google Cloud / Google AI
+AWS,AWS,AMZN,7,Data centers,United States,0,,Amazon Web Services
+META,Meta,META,7,Data centers,United States,0,,Meta AI data centers
+ORCL,Oracle,ORCL,7,Data centers,United States,0,,Oracle Cloud Infrastructure

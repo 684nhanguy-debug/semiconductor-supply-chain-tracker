@@ -1,0 +1,39 @@
+{
+  "_about": "Timeline and impact assumptions. Every number has a source and a status (reported or estimate).",
+  "inventory_buffer_weeks": {
+    "value": 6,
+    "status": "estimate",
+    "basis": "Before the 2021 shortage, chip buyers held a median of ~40 days (about 6 weeks) of inventory; it fell to under 5 days during the shortage. We use the normal 6-week buffer.",
+    "source": "US Commerce Dept., Results from Semiconductor Supply Chain Request for Information",
+    "source_date": "2022-01-25",
+    "url": "https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information"
+  },
+  "default_recovery_weeks": {
+    "value": 26,
+    "status": "estimate",
+    "basis": "Default for a manual knockout: the hit company restores output evenly over about 6 months. Presets override this.",
+    "source": "Model assumption",
+    "source_date": "2026-12-21",
+    "url": ""
+  },
+  "timeline_weeks": 78,
+  "ai_capacity_weights": {
+    "_basis": "Data center AI capacity = weighted average damage across the five end customers. Cloud shares from Synergy Research Q3 2025; Meta (not a cloud seller) is given the same weight as Google as an estimate.",
+    "MSFT": 20,
+    "GOOGLE": 13,
+    "AWS": 29,
+    "META": 13,
+    "ORCL": 3
+  },
+  "slow_onset_extra_weeks": {
+    "value": {
+      "0": 20,
+      "2": 20
+    },
+    "status": "estimate",
+    "basis": "Design software and installed equipment keep working for months after their maker stops shipping and servicing them, so customers feel the loss ~20 weeks later than for materials or chips (estimate; columns 0 = design tools, 2 = equipment).",
+    "source": "Model assumption",
+    "source_date": "2026-12-21",
+    "url": ""
+  }
+}

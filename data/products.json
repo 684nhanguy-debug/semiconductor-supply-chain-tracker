@@ -1,0 +1,31 @@
+{
+  "_about": "Everyday products and which supply chain nodes they rely on. Exposure weights are estimates; the shortage estimate = worst (node damage x exposure). Price bands use real 2021 chip-shortage figures for scale only.",
+  "products": [
+    {"name": "AI chatbots & cloud AI services", "icon": "☁️",
+     "exposure": {"MSFT": 1.0, "GOOGLE": 1.0, "AWS": 1.0, "META": 1.0, "ORCL": 1.0},
+     "basis": "Cloud AI services run directly on the five data centers in the model."},
+    {"name": "Data center GPUs", "icon": "🖥️",
+     "exposure": {"NVDA": 1.0, "AMD": 1.0, "GOOG_TPU": 1.0, "AWS_TRN": 1.0},
+     "basis": "The AI chips themselves."},
+    {"name": "Smartphones", "icon": "📱",
+     "exposure": {"TSMC": 0.9, "SAMSUNG_FDY": 0.2, "SKHYNIX": 0.35, "SAMSUNG_MEM": 0.4, "MU": 0.25, "KIOXIA": 0.2, "SNDK": 0.15},
+     "basis": "Most flagship phone chips are made at TSMC; memory weights follow DRAM/NAND shares (TrendForce). Estimate."},
+    {"name": "Laptops & PCs", "icon": "💻",
+     "exposure": {"INTC": 0.7, "AMD": 0.3, "TSMC": 0.6, "SKHYNIX": 0.33, "SAMSUNG_MEM": 0.33, "MU": 0.26, "KIOXIA": 0.15, "SNDK": 0.11},
+     "basis": "Intel holds ~70% of consumer PC CPUs (Mercury Research via Tom's Hardware); many PC chips are made at TSMC. Estimate."},
+    {"name": "Cars", "icon": "🚗",
+     "exposure": {"TSMC": 0.5, "GFS": 0.15, "SAMSUNG_FDY": 0.1, "SMIC": 0.1, "SKHYNIX": 0.15, "SAMSUNG_MEM": 0.15, "MU": 0.15},
+     "basis": "Cars use mostly older-node chips; TSMC is a major microcontroller foundry. Estimate."},
+    {"name": "Game consoles & gaming GPUs", "icon": "🎮",
+     "exposure": {"TSMC": 1.0, "SKHYNIX": 0.3, "SAMSUNG_MEM": 0.4, "MU": 0.3},
+     "basis": "Console and gaming GPU chips (AMD, Nvidia) are made at TSMC. Estimate."}
+  ],
+  "price_bands": [
+    {"max_shortage": 10, "label": "Minor", "text": "Inventory and backups absorb most of it; little visible change in prices.",
+     "source": "Model assumption", "source_date": "", "url": ""},
+    {"max_shortage": 30, "label": "Noticeable", "text": "Longer waits and price increases are likely. For scale: during the 2021 chip shortage, US new-vehicle prices rose about 12% in a year.",
+     "source": "BLS Consumer Price Index, December 2021 release (12-month change, new vehicles)", "source_date": "2022-01-12", "url": "https://www.bls.gov/news.release/archives/cpi_01122022.htm"},
+    {"max_shortage": 101, "label": "Severe", "text": "Rationing, allocation to the biggest buyers, and steep price rises. For scale: used-car prices rose about 37% in 2021 when new cars couldn't get chips.",
+     "source": "BLS Consumer Price Index, December 2021 release (12-month change, used cars and trucks)", "source_date": "2022-01-12", "url": "https://www.bls.gov/news.release/archives/cpi_01122022.htm"}
+  ]
+}

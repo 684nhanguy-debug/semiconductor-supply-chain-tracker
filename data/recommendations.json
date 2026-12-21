@@ -1,0 +1,29 @@
+{
+  "_about": "Concrete fixes. Each one changes a number in the model so the dashboard can show how much damage it removes. Types: backup (raise how much alternatives can absorb), buffer (add weeks of inventory), reweight (cut a dependency arrow by a factor).",
+  "fixes": [
+    {"id": "second_foundry", "text": "Nvidia and AMD qualify Samsung and Intel Foundry as real second sources for leading-edge chips",
+     "type": "backup", "company": "TSMC", "absorb_share": 0.3,
+     "basis": "Raises how much of TSMC's lost output others can cover from 10% to 30% (estimate).", "applies_to": ["TSMC", "TSMC_COWOS"]},
+    {"id": "osat_cowos", "text": "Fund ASE and Amkor to build CoWoS-class packaging outside TSMC",
+     "type": "backup", "company": "TSMC_COWOS", "absorb_share": 0.45,
+     "basis": "Raises OSAT cover for CoWoS from 20% to 45% (ASE already targets 20-25k wafers/month; TrendForce Dec 2025).", "applies_to": ["TSMC_COWOS", "TSMC"]},
+    {"id": "hbm_stockpile", "text": "Keep 8 extra weeks of HBM and finished GPUs stockpiled",
+     "type": "buffer", "weeks": 8,
+     "basis": "Adds 8 weeks to the 6-week inventory buffer (Commerce RFI: buyers held ~40 days before 2021).", "applies_to": ["SKHYNIX", "SAMSUNG_MEM", "MU", "TSMC", "TSMC_COWOS", "NVDA"]},
+    {"id": "hbm_qualify", "text": "Qualify all three HBM makers on every AI chip",
+     "type": "backup_many", "companies": ["SKHYNIX", "SAMSUNG_MEM", "MU"], "absorb_share": 0.5,
+     "basis": "Raises HBM backup cover from ~30% to 50% (estimate).", "applies_to": ["SKHYNIX", "SAMSUNG_MEM", "MU"]},
+    {"id": "dual_odm", "text": "Hyperscalers split rack orders across at least three server builders",
+     "type": "reweight_from", "suppliers": ["FOXCONN", "QUANTA", "WISTRON"], "factor": 0.6,
+     "basis": "Cuts each server builder's weight into the clouds by 40% (estimate).", "applies_to": ["FOXCONN", "QUANTA", "WISTRON"]},
+    {"id": "materials_dual", "text": "Fabs dual-qualify wafers and photoresist from non-Japanese suppliers",
+     "type": "backup_many", "companies": ["SHINETSU", "SUMCO", "JSR", "TOK"], "absorb_share": 0.5,
+     "basis": "Raises materials backup cover from ~30% to 50% (GlobalWafers, Siltronic, SK Siltron, DuPont; estimate).", "applies_to": ["SHINETSU", "SUMCO", "JSR", "TOK", "TEL", "ADVANTEST"]},
+    {"id": "tool_spares", "text": "Fabs hold a year of critical spare parts for EUV and process tools",
+     "type": "buffer", "weeks": 12,
+     "basis": "Installed tools keep running longer without the maker's service (estimate: +12 weeks).", "applies_to": ["ASML", "AMAT", "LRCX", "TEL", "KLAC"]},
+    {"id": "custom_chips", "text": "Clouds shift more AI work to their own chips (TPU, Trainium) and to AMD",
+     "type": "reweight_from", "suppliers": ["NVDA"], "factor": 0.75,
+     "basis": "Cuts Nvidia's weight into the clouds and server builders by 25% (estimate).", "applies_to": ["NVDA"]}
+  ]
+}
